@@ -24,3 +24,20 @@ header img {
   width: 150px; 
   height: auto;
 }
+
+/* Force Sidebar elements to align left */
+header {
+  text-align: left !important;
+}
+
+/* Ensure the logo/avatar doesn't center itself */
+header img {
+  margin-left: 0 !important;
+  margin-right: auto !important;
+  display: block !important;
+}
+
+/* Align the description and links left */
+header p, header ul, header a {
+  text-align: left !important;
+}

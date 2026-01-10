@@ -48,7 +48,7 @@ a, h1, h2, h3, header p {
 a { text-decoration: underline !important; }
 
 /* 6. MOBILE FIX - Reverts to stacking on phones */
-@media screen and (max-width: 1080px) {
+@media screen and (max-width: 768px) {
   .wrapper { display: block !important; }
   header { width: 100% !important; border-right: none; }
 }

@@ -4,8 +4,10 @@
 
 ### 🎭 Basic Natural Language Processing
 <br>
-Shakespeare Corpus Exploration:
+
+**Shakespeare Corpus Exploration:**
 <br>
+
 Analysing linguistic patterns of the Shakespeare corpus, focusing on word frequency.
 
 * **Tech Stack:** `PySpark`, `NLTK`, `D3.js`

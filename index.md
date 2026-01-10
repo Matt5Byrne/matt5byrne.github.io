@@ -8,7 +8,7 @@
 Analysing linguistic patterns of the Shakespeare corpus, focusing on word frequency.
 
 * **Tech Stack:** `PySpark`, `NLTK`, `D3.js`
-* **Key Insight:** Identified the most common n-grams in Shakespeare's Works.
+* **Key Insight:** Identified the most common n-grams in Shakespeare's works.
 
 <p align="left">
   <img src="images/Untitled.png?raw=true" width="600px" alt="Visualization of Shakespeare Corpus Analysis" />

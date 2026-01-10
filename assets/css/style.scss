@@ -2,16 +2,16 @@
 ---
 @import "{{ site.theme }}";
 
-/* === Minimalist Off-Black / Off-White Palette === */
+/* 1. MINIMALIST OFF-BLACK / OFF-WHITE PALETTE */
 :root {
-  --bg-main:        #121212;      /* Soft deep off-black (industry standard dark mode) */
-  --bg-sidebar:     #1c1c1c;      /* Slightly raised charcoal sidebar */
-  --text-primary:   #e8e8e8;      /* Warm silk off-white – easy on eyes */
-  --text-secondary: #a0a0a0;      /* Muted grey for body/dates */
-  --border:         #2a2a2a;      /* Ultra-subtle divider */
+  --bg-main:        #121212;     /* Soft off-black body */
+  --bg-sidebar:     #1c1c1c;     /* Charcoal sidebar – subtle lift */
+  --text-primary:   #e8e8e8;     /* Warm off-white text */
+  --text-secondary: #a0a0a0;     /* Muted grey for less important */
+  --border:         #2a2a2a;     /* Ultra-subtle */
 }
 
-/* === Core Layout Reset === */
+/* 2. RESET & GLOBAL */
 * {
   box-sizing: border-box;
 }
@@ -22,32 +22,31 @@ body {
   margin: 0;
 }
 
-/* === Sidebar – Fixed & Independent (No Overlap Battles) === */
+/* 3. FIXED SIDEBAR – Takes it out of flow */
 header {
   position: fixed !important;
   top: 0;
   left: 0;
   width: 280px !important;
-  height: 100vh;
+  height: 100vh !important;
   background: var(--bg-sidebar) !important;
   padding: 50px 35px !important;
-  border-right: 1px solid var(--border);
-  overflow-y: auto;
-  z-index: 1000;
-}
-
-/* Force everything inside sidebar to left-align perfectly */
-header {
+  border-right: 1px solid var(--border) !important;
+  overflow-y: auto !important;
+  z-index: 1000 !important;
+  
+  /* Force left alignment for all children */
   text-align: left !important;
   display: flex !important;
   flex-direction: column !important;
   align-items: flex-start !important;
 }
 
+/* 4. PHOTO – Strict left align */
 header img,
-header a img,
-header a:first-child {
+header a img {
   width: 140px !important;
+  max-width: 140px !important;
   height: auto !important;
   margin-left: 0 !important;
   margin-right: auto !important;
@@ -57,20 +56,21 @@ header a:first-child {
   margin-bottom: 2rem !important;
 }
 
-/* === Main Content – Pushed Right (The Overlap Killer) === */
+/* 5. MAIN CONTENT – Offset to avoid overlap */
 main,
 .page-content,
+#content,
 section,
-.content,
-.post {
-  margin-left: 280px !important;   /* ← Must match sidebar width exactly */
-  padding: 50px !important;
+.container,
+.wrapper > div:not(header) {  /* Broad target for theme wrappers */
+  margin-left: 280px !important;   /* Exact match to sidebar width */
+  padding: 50px 50px 100px !important;  /* Extra bottom for footer */
   background: var(--bg-main) !important;
-  color: var(--text-primary) !important;
   min-height: 100vh;
+  position: relative !important;
 }
 
-/* === Typography & Links (Clean, No Blue) === */
+/* 6. TYPOGRAPHY – Clean & high contrast */
 h1, h2, h3, h4, h5, h6 {
   color: var(--text-primary) !important;
 }
@@ -90,16 +90,17 @@ a:hover {
   opacity: 0.85;
 }
 
-/* === Hide Theme's Default GitHub Junk === */
+/* 7. HIDE ALL THEME JUNK */
 header ul,
 .view,
 .github-corner,
-a[href*="github.com"] > svg,
+a[href*="github.com"] svg,
+footer a[href*="github.com"],
 .minima-social-links a[href*="github.com"] {
   display: none !important;
 }
 
-/* === Mobile – Stack Naturally === */
+/* 8. MOBILE – Stack & remove offset */
 @media (max-width: 768px) {
   header {
     position: relative !important;
@@ -107,10 +108,10 @@ a[href*="github.com"] > svg,
     height: auto !important;
     border-right: none !important;
     border-bottom: 1px solid var(--border) !important;
-    padding: 30px 20px !important;
+    padding: 40px 25px !important;
   }
   
-  main, .page-content, section {
+  main, .page-content, section, #content, .container {
     margin-left: 0 !important;
   }
 }

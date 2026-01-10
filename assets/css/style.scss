@@ -2,136 +2,88 @@
 ---
 @import "{{ site.theme }}";
 
-/* === Minimal Dark Theme Colors === */
+/* 1. DEFINE COLORS (HIGH CONTRAST / NO BLUE) */
 :root {
-  --bg-primary:     #0a0a0a;      /* Deep off-black background */
-  --bg-sidebar:     #111111;      /* Slightly lighter for sidebar depth */
-  --bg-secondary:   #151515;      /* Cards/sections if needed */
-
-  --text-primary:   #e0e0e0;      /* Soft off-white main text */
-  --text-secondary: #b0b0b0;      /* Subtle secondary text */
-  --text-heading:   #ffffff;      /* Crisp white for titles */
-
-  --accent:         #a0c0ff;      /* Gentle blue for links */
-  --border:         #222222;
-  --border-hover:   #444444;
+  --bg-sidebar:      #222222;    /* Distinct Grey Sidebar */
+  --bg-main:         #111111;    /* Black Main Content */
+  --text-white:      #ffffff;    /* Pure White for Headings/Names */
+  --text-grey:       #cccccc;    /* Light Grey for body text */
+  --border-color:    #444444;    /* Subtle dividers */
 }
 
-/* Global base */
-body {
-  background-color: var(--bg-primary);
-  color: var(--text-primary);
+/* 2. THE LAYOUT ENGINE (Fixes the Overlap) */
+.wrapper {
+  display: flex !important;
+  max-width: 1200px;
+  margin: 0 auto;
+  background-color: var(--bg-main);
+  align-items: stretch;
+  min-height: 100vh;
 }
 
-/* Sidebar (header) */
+/* 3. SIDEBAR (HEADER) */
 header {
-  background: var(--bg-sidebar);
-  color: var(--text-primary);
-}
-
-/* Main content area */
-main,
-.page-content,
-section,
-.content,
-.post {
-  background: var(--bg-primary);
-  color: var(--text-primary);
-}
-
-/* Headings */
-h1, h2, h3, h4, h5, h6 {
-  color: var(--text-heading);
-}
-
-/* Links */
-a {
-  color: var(--accent);
-  text-decoration: none;
-}
-
-a:hover,
-a:focus {
-  color: #ffffff;
-  text-decoration: underline;
-}
-
-/* Secondary / muted text */
-p, li, .post-meta, time, small {
-  color: var(--text-secondary);
-}
-
-/* Code blocks / pre (if you use them) */
-pre, code {
-  background: #0f0f0f;
-  color: #d0d0ff;
-  border: 1px solid var(--border);
-}
-
-/* Subtle borders & cards */
-hr, .project-card, blockquote {
-  border-color: var(--border);
-}
-
-/* Hover states for depth */
-a:hover,
-.project-card:hover {
-  border-color: var(--border-hover);
-  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
-}
-
-/* Keep your existing fixed sidebar rules, just add these overrides at the end */
-header p, header a, header li {
-  color: var(--text-primary) !important;
-}
-
-/* Final aggressive override if theme fights back */
-* {
-  color: var(--text-primary) !important;
-}
-*:not(a):not(h1):not(h2):not(h3):not(h4):not(h5):not(h6) {
-  color: var(--text-secondary) !important;
-}
-
-header {
-  position: fixed !important;
+  width: 280px !important;       /* Fixed width lane */
+  flex-shrink: 0;
+  background-color: var(--bg-sidebar) !important;
+  padding: 40px 30px !important;
+  border-right: 1px solid var(--border-color);
+  text-align: left !important;
+  position: relative !important; /* Changed from fixed to stay in flex lane */
   top: 0;
-  left: 0;
-  width: 260px !important;          /* ← Change this value to test */
-  height: 100vh;
-  background: #111111;
-  padding: 2rem 1.5rem;
-  border-right: 1px solid #333;
-  overflow-y: auto;
-  z-index: 1000;
-  text-align: left;                 /* Better for reading */
 }
 
+/* 4. MAIN CONTENT (SECTION) */
+section {
+  flex-grow: 1;
+  padding: 40px !important;
+  background-color: var(--bg-main) !important;
+  margin-left: 0 !important;     /* Resetting your manual offset */
+}
+
+/* 5. IMAGE & TEXT ALIGNMENT */
 header img {
-  width: 120px !important;
+  width: 150px !important;       /* Smaller as requested */
+  height: auto !important;
+  display: block !important;
+  margin: 0 0 1.5rem 0 !important; /* Strictly left-aligned */
   border-radius: 12px;
-  margin: 0 auto 1.5rem;
-  display: block;
+  border: 1px solid var(--border-color);
 }
 
-header p, header a {
-  font-size: 0.95rem;
-  line-height: 1.5;
+/* 6. TYPOGRAPHY & LINKS (FORCING NO BLUE) */
+h1, h2, h3, header a, section a {
+  color: var(--text-white) !important;
+  text-align: left !important;
 }
 
-/* Offset main content */
-main, .page-content, section {
-  margin-left: 260px !important;
+p, li, small {
+  color: var(--text-grey) !important;
 }
 
-/* Mobile stack */
+a {
+  text-decoration: underline !important;
+}
+
+a:hover {
+  color: #ffffff !important;
+  filter: brightness(1.2);
+}
+
+/* 7. HIDE THEME DEFAULTS */
+header ul, .view {
+  display: none !important;
+}
+
+/* 8. MOBILE RESPONSIVENESS */
 @media (max-width: 768px) {
+  .wrapper {
+    display: block !important;
+  }
   header {
-    position: relative !important;
     width: 100% !important;
     height: auto !important;
-  }
-  main, .page-content {
-    margin-left: 0 !important;
+    border-right: none;
+    border-bottom: 1px solid var(--border-color);
   }
 }

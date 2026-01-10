@@ -8,7 +8,7 @@ Shakespeare Corpus Exploration:
 <br>
 Analysing linguistic patterns of the Shakespeare corpus, focusing on word frequency.
 
-* **Tech Stack:** `Python`, `NLTK`, `D3.js`
+* **Tech Stack:** `PySpark`, `NLTK`, `D3.js`
 * **Key Insight:** Identified the most common n-grams in Shakespeare's Works.
 
 <p align="center">

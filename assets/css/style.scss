@@ -2,56 +2,107 @@
 ---
 @import "{{ site.theme }}";
 
-/* 1. THE BARRIER - Prevents sidebar/content overlap */
+/* CSS Variables — makes maintenance easy */
+:root {
+  --sidebar-width: 300px;
+  --bg-sidebar:   #1a1a1a;
+  --bg-main:      #0d0d0d;
+  --border:       #333;
+  --text:         #e0e0e0;
+  --accent:       #88ccff;
+}
+
+/* Force modern box model everywhere */
+* {
+  box-sizing: border-box;
+}
+
+/* === MAIN LAYOUT FIX === */
 .wrapper {
-  display: flex !important;      /* Forces side-by-side layout */
-  max-width: 1100px;
+  display: flex;
+  flex-direction: row;
+  min-height: 100vh;               /* Full height helps visual separation */
+  max-width: 1400px;               /* Wider feels more modern */
   margin: 0 auto;
-  background-color: #000000;
-  align-items: stretch;
+  background: var(--bg-main);
 }
 
-/* 2. THE SIDEBAR (LEFT LANE) */
+/* === SIDEBAR (header) === */
 header {
-  width: 300px !important;       /* Set a fixed width */
-  flex-shrink: 0;                /* Stops it from squishing */
-  background-color: #222222 !important; /* Your grey sidebar */
-  padding: 40px 30px !important;
-  border-right: 1px solid #444;
-  text-align: left !important;
+  width: var(--sidebar-width);
+  flex: 0 0 var(--sidebar-width);  /* Fixed width, no growing/shrinking */
+  background: var(--bg-sidebar);
+  padding: 2.5rem 2rem;
+  border-right: 1px solid var(--border);
+  color: var(--text);
 }
 
-/* 3. THE PORTFOLIO (RIGHT LANE) */
-section {
-  flex-grow: 1;                  /* Takes all remaining space */
-  padding: 40px !important;
-  background-color: #000000 !important;
-  margin-left: 0 !important;     /* Removes theme's weird floating margin */
+/* === MAIN CONTENT AREA === */
+main,
+section,
+.content,
+.page-content {                   /* Target common Minima content wrappers */
+  flex: 1;
+  padding: 3rem 2.5rem;
+  background: var(--bg-main);
+  color: var(--text);
+  min-width: 0;                     /* Prevents flex overflow issues */
 }
 
-/* 4. IMAGE FIXES - Small and Left Aligned */
+/* Override any old theme floats/margins */
+.post-header,
+.post-content {
+  margin-left: 0 !important;
+  padding-left: 0 !important;
+}
+
+/* Avatar / logo tweaks */
 header img {
-  width: 150px !important;
-  height: auto !important;
-  display: block !important;
-  margin: 0 0 1.5rem 0 !important; /* Zero margin on left/right */
+  width: 140px;
+  height: auto;
   border-radius: 12px;
-  box-shadow: 0 10px 20px rgba(255, 255, 255, 0.05);
+  border: 2px solid #333;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+  margin: 0 auto 1.5rem;
+  display: block;
 }
 
-/* 5. TEXT & LINKS - High Contrast */
-a, h1, h2, h3, header p {
-  color: #ffffff !important;
-  text-align: left !important;
+/* Links & headings */
+a {
+  color: var(--accent);
+  text-decoration: none;
 }
 
-a { text-decoration: underline !important; }
-
-/* 6. MOBILE FIX - Reverts to stacking on phones */
-@media screen and (max-width: 768px) {
-  .wrapper { display: block !important; }
-  header { width: 100% !important; border-right: none; }
+a:hover {
+  text-decoration: underline;
 }
 
-/* Hide default GitHub link */
-header ul, .view { display: none !important; }
+h1, h2, h3 {
+  color: #ffffff;
+}
+
+/* Mobile — stack vertically */
+@media (max-width: 768px) {
+  .wrapper {
+    flex-direction: column;
+  }
+  
+  header {
+    width: 100%;
+    flex: 0 0 auto;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    padding: 2rem 1.5rem;
+  }
+  
+  main, section, .content {
+    padding: 2rem 1.5rem;
+  }
+}
+
+/* Hide default GitHub "View on GitHub" junk */
+header ul > li > a[href*="github.com"],
+.view-on-github,
+.github-corner {
+  display: none !important;
+}

@@ -2,53 +2,99 @@
 ---
 @import "{{ site.theme }}";
 
-/* 1. DEFINE THE OFF-WHITE / OFF-BLACK PALETTE */
+/* 1. MINIMALIST DARK PALETTE */
 :root {
-  --bg-main:         #121212;    /* Deep Off-Black */
-  --bg-sidebar:      #1c1c1c;    /* Slightly Lighter Charcoal Sidebar */
-  --text-primary:    #e8e8e8;    /* Soft Off-White (Silk) */
+  --bg-main:         #121212;    /* Soft Off-Black */
+  --bg-sidebar:      #1c1c1c;    /* Deep Charcoal Sidebar */
+  --text-primary:    #e8e8e8;    /* Silk Off-White */
   --text-secondary:  #a0a0a0;    /* Muted Slate Grey */
   --border-color:    #2a2a2a;    /* Subtle separation */
 }
 
-/* 2. THE LAYOUT ENGINE - No overlapping */
+/* 2. THE LAYOUT ENGINE - Fixes overlap & forces side-by-side */
 .wrapper {
   display: flex !important;
-  max-width: 1100px;
+  max-width: 1150px;
   margin: 0 auto;
   background-color: var(--bg-main);
   min-height: 100vh;
 }
 
-/* 3. SIDEBAR (HEADER) */
+/* 3. SIDEBAR (HEADER) - Aggressive Left Alignment */
 header {
   width: 280px !important;
   flex-shrink: 0;
   background-color: var(--bg-sidebar) !important;
   padding: 50px 35px !important;
   border-right: 1px solid var(--border-color);
+  
+  /* Force everything inside the sidebar to the left */
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important; 
   text-align: left !important;
 }
 
-/* 4. MAIN CONTENT (PORTFOLIO) */
+/* 4. THE PHOTO - Forced Left & Specific Size */
+header img, 
+header a.block, 
+header a:first-child {
+  margin-left: 0 !important;
+  margin-right: auto !important;
+  display: block !important;
+}
+
+header img {
+  width: 140px !important;
+  height: auto !important;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  margin-bottom: 2rem !important;
+}
+
+/* 5. MAIN CONTENT (PORTFOLIO) */
 section {
   flex-grow: 1;
   padding: 50px !important;
   background-color: var(--bg-main) !important;
   color: var(--text-primary) !important;
+  margin-left: 0 !important; /* Removes default theme float margins */
 }
 
-/* 5. IMAGE STYLING */
-header img {
-  width: 140px !important;       /* Your preferred size */
-  height: auto !important;
-  
-  /* The Alignment "Triple Threat" */
-  display: block !important;     /* Takes it out of text-flow */
-  margin-left: 0 !important;     /* Forces it to the left edge */
-  margin-right: auto !important; /* Pushes all empty space to the right */
-  
-  border-radius: 8px;
-  border: 1px solid var(--border-color);
-  filter: grayscale(20%);
+/* 6. TYPOGRAPHY & LINKS */
+h1, h2, h3, h4, header a {
+  color: var(--text-primary) !important;
+  text-align: left !important;
+  margin-left: 0 !important;
+}
+
+p, li, small {
+  color: var(--text-secondary) !important;
+  line-height: 1.7;
+}
+
+a {
+  color: var(--text-primary) !important;
+  text-decoration: underline !important;
+  text-underline-offset: 4px;
+}
+
+a:hover {
+  opacity: 0.7;
+}
+
+/* 7. HIDE THEME DEFAULTS */
+header ul, .view {
+  display: none !important;
+}
+
+/* 8. MOBILE VIEW - Stacks for small screens */
+@media (max-width: 768px) {
+  .wrapper { display: block !important; }
+  header { 
+    width: 100% !important; 
+    border-right: none; 
+    border-bottom: 1px solid var(--border-color); 
+    padding: 30px !important;
+  }
 }

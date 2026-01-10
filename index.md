@@ -6,7 +6,7 @@
 <br>
 A deep dive into the linguistic patterns of the Shakespearean corpus, focusing on word frequency.
 
-* **Tech Stack:** `Python`, `NLTK`, `Matplotlib`
+* **Tech Stack:** `Python`, `NLTK`, `d3.js`
 * **Key Insight:** Identified the most common n-grams in Shakespeare's Complete Works.
 
 <p align="center">

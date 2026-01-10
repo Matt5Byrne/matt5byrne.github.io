@@ -1,13 +1,13 @@
 title: Matthew Byrne
-logo: "/images/Matthew_Byrne-3-web.jpg?raw=true"
+logo: "/images/Matthew_Byrne-3-web.jpg"
 description: >
   <a href="https://www.linkedin.com/in/matthew-byrne-59748710a/">View My LinkedIn Profile</a> 
 
-# Use a theme with native dark mode support
+# Switch to this theme for native dark mode support
 remote_theme: yaoyao-liu/minimal-light
 plugins:
 - jekyll-remote-theme
 
-# Setting for the image size in this theme
-avatar: "/images/Matthew_Byrne-3-web.jpg?raw=true"
+# Settings for this specific theme
+avatar: "/images/Matthew_Byrne-3-web.jpg"
 auto_dark_mode: true

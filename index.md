@@ -4,7 +4,7 @@
 
 ### 🎭 Basic Natural Language Processing: Shakespeare Corpus Exploration
 <br>
-Analysing linguistic patterns of the Shakespearean corpus, focusing on word frequency.
+Analysing linguistic patterns of the Shakespeare corpus, focusing on word frequency.
 
 * **Tech Stack:** `Python`, `NLTK`, `D3.js`
 * **Key Insight:** Identified the most common n-grams in Shakespeare's Works.

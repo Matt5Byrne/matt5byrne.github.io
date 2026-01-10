@@ -19,25 +19,39 @@ h1, h2, h3, header {
   color: #cccccc !important;
 }
 
-/* Image Resizing */
-header img {
-  width: 150px; 
-  height: auto;
-}
-
-/* Force Sidebar elements to align left */
+/* 2. SIDEBAR & IMAGE ALIGNMENT (LEFT ALIGN) */
 header {
   text-align: left !important;
 }
 
-/* Ensure the logo/avatar doesn't center itself */
-header img {
-  margin-left: 0 !important;
-  margin-right: auto !important;
-  display: block !important;
-}
-
-/* Align the description and links left */
 header p, header ul, header a {
   text-align: left !important;
+}
+
+/* 3. MODERN LOGO / AVATAR STYLE */
+header img {
+  width: 150px;             /* Smaller size as requested */
+  height: auto;
+  display: block !important;
+  margin-left: 0 !important;
+  margin-right: auto !important;
+  
+  /* Modern Depth */
+  border-radius: 12px;       /* Sleek rounded corners */
+  border: 1px solid #444;    /* Defines the edge against pure black */
+  box-shadow: 0 10px 20px rgba(255, 255, 255, 0.1); /* Subtle "lift" glow */
+}
+
+/* 4. PROJECT GALLERY STYLE (NLP SECTION) */
+section img {
+  border-radius: 8px;
+  border: 1px solid #333;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 1); /* Dark shadow for depth */
+  transition: transform 0.3s ease, box-shadow 0.3s ease; /* Smooth hover effect */
+}
+
+/* Modern "Pop" effect when hovering over a project */
+section img:hover {
+  transform: translateY(-5px); 
+  box-shadow: 0 12px 25px rgba(255, 255, 255, 0.2); /* Brighter glow on hover */
 }

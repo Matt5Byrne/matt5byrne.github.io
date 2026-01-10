@@ -4,5 +4,5 @@
 
 ### Basic Natural Language Processing
 
-[Shakespeare](/sample_page)
+[Shakespeare](/Shakespeare.ipynb)
 <img src="images/Untitled.png?raw=true"/>

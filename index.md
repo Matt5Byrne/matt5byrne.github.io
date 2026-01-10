@@ -3,8 +3,7 @@
 ---
 
 `NLP` 
-### Natural Language Processing
-### 🎭 Shakespeare Corpus Exploration:
+### Natural Language Processing 🎭 Shakespeare Corpus
 <br>
 
 Analysing linguistic patterns of the Shakespeare corpus, focusing on word frequency.

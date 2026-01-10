@@ -115,3 +115,12 @@ footer a[href*="github.com"],
     margin-left: 0 !important;
   }
 }
+
+/* Hide the 'theme by orderedlist' credit */
+footer, 
+header small, 
+.view + p {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+}

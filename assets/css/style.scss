@@ -2,88 +2,46 @@
 ---
 @import "{{ site.theme }}";
 
-/* 1. DEFINE COLORS (HIGH CONTRAST / NO BLUE) */
+/* 1. DEFINE THE OFF-WHITE / OFF-BLACK PALETTE */
 :root {
-  --bg-sidebar:      #222222;    /* Distinct Grey Sidebar */
-  --bg-main:         #111111;    /* Black Main Content */
-  --text-white:      #ffffff;    /* Pure White for Headings/Names */
-  --text-grey:       #cccccc;    /* Light Grey for body text */
-  --border-color:    #444444;    /* Subtle dividers */
+  --bg-main:         #121212;    /* Deep Off-Black */
+  --bg-sidebar:      #1c1c1c;    /* Slightly Lighter Charcoal Sidebar */
+  --text-primary:    #e8e8e8;    /* Soft Off-White (Silk) */
+  --text-secondary:  #a0a0a0;    /* Muted Slate Grey */
+  --border-color:    #2a2a2a;    /* Subtle separation */
 }
 
-/* 2. THE LAYOUT ENGINE (Fixes the Overlap) */
+/* 2. THE LAYOUT ENGINE - No overlapping */
 .wrapper {
   display: flex !important;
-  max-width: 1200px;
+  max-width: 1100px;
   margin: 0 auto;
   background-color: var(--bg-main);
-  align-items: stretch;
   min-height: 100vh;
 }
 
 /* 3. SIDEBAR (HEADER) */
 header {
-  width: 280px !important;       /* Fixed width lane */
+  width: 280px !important;
   flex-shrink: 0;
   background-color: var(--bg-sidebar) !important;
-  padding: 40px 30px !important;
+  padding: 50px 35px !important;
   border-right: 1px solid var(--border-color);
   text-align: left !important;
-  position: relative !important; /* Changed from fixed to stay in flex lane */
-  top: 0;
 }
 
-/* 4. MAIN CONTENT (SECTION) */
+/* 4. MAIN CONTENT (PORTFOLIO) */
 section {
   flex-grow: 1;
-  padding: 40px !important;
+  padding: 50px !important;
   background-color: var(--bg-main) !important;
-  margin-left: 0 !important;     /* Resetting your manual offset */
+  color: var(--text-primary) !important;
 }
 
-/* 5. IMAGE & TEXT ALIGNMENT */
+/* 5. IMAGE STYLING */
 header img {
-  width: 150px !important;       /* Smaller as requested */
-  height: auto !important;
+  width: 140px !important;
+  height: auto;
   display: block !important;
-  margin: 0 0 1.5rem 0 !important; /* Strictly left-aligned */
-  border-radius: 12px;
-  border: 1px solid var(--border-color);
-}
-
-/* 6. TYPOGRAPHY & LINKS (FORCING NO BLUE) */
-h1, h2, h3, header a, section a {
-  color: var(--text-white) !important;
-  text-align: left !important;
-}
-
-p, li, small {
-  color: var(--text-grey) !important;
-}
-
-a {
-  text-decoration: underline !important;
-}
-
-a:hover {
-  color: #ffffff !important;
-  filter: brightness(1.2);
-}
-
-/* 7. HIDE THEME DEFAULTS */
-header ul, .view {
-  display: none !important;
-}
-
-/* 8. MOBILE RESPONSIVENESS */
-@media (max-width: 768px) {
-  .wrapper {
-    display: block !important;
-  }
-  header {
-    width: 100% !important;
-    height: auto !important;
-    border-right: none;
-    border-bottom: 1px solid var(--border-color);
-  }
-}
+  margin: 0 0 2rem 0 !important; /* Forces left align */
+  border-radius: 8

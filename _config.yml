@@ -1,9 +1,9 @@
 title: Matthew Byrne
 logo: "/images/Matthew_Byrne-3-web.jpg"
 description: >
-[View My LinkedIn Profile](https://www.linkedin.com/in/matthew-byrne-59748710a/)
-<br>
-[View My GitHub Profile](https://github.com/Matt5Byrne)
+  <br>
+  [View My LinkedIn Profile](https://www.linkedin.com/in/matthew-byrne-59748710a/)<br>
+  [View My GitHub Profile](https://github.com/Matt5Byrne)
 # Switch to this theme for native dark mode support
 remote_theme: yaoyao-liu/minimal-light
 plugins:

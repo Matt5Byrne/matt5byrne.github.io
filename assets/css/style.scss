@@ -11,64 +11,60 @@
   --border-color:    #2a2a2a;    /* Subtle separation */
 }
 
-/* 2. THE LAYOUT ENGINE - Fixes overlap & forces side-by-side */
+/* 2. THE LAYOUT ENGINE - The "Overlap Killer" */
 .wrapper {
   display: flex !important;
   max-width: 1150px;
   margin: 0 auto;
   background-color: var(--bg-main);
   min-height: 100vh;
+  overflow: hidden; /* Prevents internal elements from leaking out */
 }
 
-/* 3. SIDEBAR (HEADER) - Aggressive Left Alignment */
+/* 3. SIDEBAR (HEADER) - Fixed Lane */
 header {
   width: 280px !important;
-  flex-shrink: 0;
+  flex: 0 0 280px !important;    /* Prevents sidebar from shrinking or growing */
   background-color: var(--bg-sidebar) !important;
   padding: 50px 35px !important;
   border-right: 1px solid var(--border-color);
   
-  /* Force everything inside the sidebar to the left */
   display: flex !important;
   flex-direction: column !important;
   align-items: flex-start !important; 
   text-align: left !important;
 }
 
-/* 4. THE PHOTO - Forced Left & Specific Size */
-header img, 
-header a.block, 
-header a:first-child {
-  margin-left: 0 !important;
-  margin-right: auto !important;
-  display: block !important;
-}
-
-header img {
-  width: 140px !important;
-  height: auto !important;
-  border-radius: 12px;
-  border: 1px solid var(--border-color);
-  margin-bottom: 2rem !important;
-}
-
-/* 5. MAIN CONTENT (PORTFOLIO) */
+/* 4. MAIN CONTENT (SECTION) - Forced to stay in its lane */
 section {
-  flex-grow: 1;
+  flex: 1 !important;            /* Takes up exactly the remaining space */
+  float: none !important;         /* Kills the theme's old 'float' logic */
+  width: auto !important;         /* Prevents it from forcing a 100% width overlap */
   padding: 50px !important;
   background-color: var(--bg-main) !important;
   color: var(--text-primary) !important;
-  margin-left: 0 !important; /* Removes default theme float margins */
+  margin: 0 !important;           /* Resets any theme margins */
+}
+
+/* 5. THE PHOTO - Left Aligned */
+header img {
+  width: 140px !important;
+  height: auto !important;
+  display: block !important;
+  margin-left: 0 !important;
+  margin-right: auto !important;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  margin-bottom: 2rem !important;
 }
 
 /* 6. TYPOGRAPHY & LINKS */
 h1, h2, h3, h4, header a {
   color: var(--text-primary) !important;
   text-align: left !important;
-  margin-left: 0 !important;
 }
 
-p, li, small {
+p, li {
   color: var(--text-secondary) !important;
   line-height: 1.7;
 }
@@ -76,25 +72,14 @@ p, li, small {
 a {
   color: var(--text-primary) !important;
   text-decoration: underline !important;
-  text-underline-offset: 4px;
-}
-
-a:hover {
-  opacity: 0.7;
 }
 
 /* 7. HIDE THEME DEFAULTS */
-header ul, .view {
-  display: none !important;
-}
+header ul, .view { display: none !important; }
 
-/* 8. MOBILE VIEW - Stacks for small screens */
+/* 8. MOBILE VIEW */
 @media (max-width: 768px) {
   .wrapper { display: block !important; }
-  header { 
-    width: 100% !important; 
-    border-right: none; 
-    border-bottom: 1px solid var(--border-color); 
-    padding: 30px !important;
-  }
+  header { width: 100% !important; flex: none !important; border-right: none; border-bottom: 1px solid var(--border-color); }
+  section { width: 100% !important; }
 }

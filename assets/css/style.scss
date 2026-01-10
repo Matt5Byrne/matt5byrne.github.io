@@ -90,14 +90,18 @@ a:hover {
   opacity: 0.85;
 }
 
-/* 7. HIDE ALL THEME JUNK */
-header ul,
-.view,
-.github-corner,
-a[href*="github.com"] svg,
-footer a[href*="github.com"],
-.minima-social-links a[href*="github.com"] {
-  display: none !important;
+/* 7. HIDE THEME JUNK & FOOTER CREDITS */
+header ul, 
+.view, 
+footer, 
+header small,
+header p:last-child,   /* This targets the 'Theme by' paragraph */
+header span.misc {     /* Some versions use this class */
+  display: none !important; 
+  visibility: hidden !important;
+  height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
 }
 
 /* 8. MOBILE – Stack & remove offset */
@@ -116,11 +120,3 @@ footer a[href*="github.com"],
   }
 }
 
-/* Hide the 'theme by orderedlist' credit */
-footer, 
-header small, 
-.view + p {
-  display: none !important;
-  visibility: hidden !important;
-  opacity: 0 !important;
-}

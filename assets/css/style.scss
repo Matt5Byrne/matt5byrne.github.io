@@ -7,7 +7,7 @@
   display: flex !important;      /* Forces side-by-side layout */
   max-width: 1100px;
   margin: 0 auto;
-  background-color: #000000;
+  background-color: #050505;
   align-items: stretch;
 }
 
@@ -25,13 +25,13 @@ header {
 section {
   flex-grow: 1;                  /* Takes all remaining space */
   padding: 40px !important;
-  background-color: #000000 !important;
+  background-color: #050505 !important;
   margin-left: 0 !important;     /* Removes theme's weird floating margin */
 }
 
 /* 4. IMAGE FIXES - Small and Left Aligned */
 header img {
-  width: 150px !important;
+  width: 75px !important;
   height: auto !important;
   display: block !important;
   margin: 0 0 1.5rem 0 !important; /* Zero margin on left/right */
@@ -48,7 +48,7 @@ a, h1, h2, h3, header p {
 a { text-decoration: underline !important; }
 
 /* 6. MOBILE FIX - Reverts to stacking on phones */
-@media screen and (max-width: 768px) {
+@media screen and (max-width: 1080px) {
   .wrapper { display: block !important; }
   header { width: 100% !important; border-right: none; }
 }

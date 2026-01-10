@@ -1,61 +1,54 @@
 ---
 ---
-@import "{{ site.theme }}";/* DARK MODE SETUP */
-body {
-  background-color: #111111; /* Pure Black Background */
-  color: #cccccc;            /* Pure White Text */
-}/* Create a distinct Sidebar Background */
+@import "{{ site.theme }}";
+
+/* 1. GLOBAL COLORS (NO BLUE) */
+body, section {
+  background-color: #111111 !important;
+  color: #cccccc !important;
+}
+
+/* 2. SIDEBAR - DARK GREY & LEFT ALIGN */
 header {
-  background-color: #333333 !important; /* A slightly lighter grey than the black body */
-  padding: 30px !important;            /* Add some breathing room inside the sidebar */
-  border-right: 1px solid #333;       /* A subtle line to separate it from the content */
-}/* Ensure the main content stays black */
-section {
-  background-color: #111111;
-  padding: 30px;
-}/* Make sure the whole page wrapper fits the new look */
+  background-color: #333333 !important; /* The grey you wanted */
+  text-align: left !important;
+  padding: 30px !important;
+  border-right: 1px solid #444;
+}
+
+/* 3. IMAGE - FORCED SMALL & LEFT ALIGNED */
+header img {
+  width: 150px !important;      /* Forces size */
+  max-width: 150px !important;  /* Stops it from growing */
+  height: auto !important;
+  
+  display: block !important;    /* Required to align left */
+  margin-left: 0 !important;    /* Moves to left edge */
+  margin-right: auto !important;
+  
+  border-radius: 12px;
+  border: 1px solid #444;
+  box-shadow: 0 10px 20px rgba(255, 255, 255, 0.1);
+}
+
+/* 4. LINKS - NO BLUE, ALWAYS UNDERLINED */
+a, h1, h2, h3 {
+  color: #cccccc !important;
+  text-align: left !important;
+}
+
+a {
+  text-decoration: underline !important;
+}
+
+/* 5. CLEAN UP */
 .wrapper {
   background-color: #000000;
   max-width: 1000px;
-}/* Fix the "weird blue" links */
-a {
-  color: #cccccc !important;    /* Forces links to be White */
-  text-decoration: underline;    /* Makes links easy to spot without color */
-}/* Header/Title color */
-h1, h2, h3, header {
-  color: #cccccc !important;
-}/* 2. SIDEBAR & IMAGE ALIGNMENT (LEFT ALIGN) */
-header {
-  text-align: left !important;
-}header p, header ul, header a {
-  text-align: left !important;
-}/* 3. MODERN LOGO / AVATAR STYLE */
-header img {
-  width: 150px;             /* Smaller size as requested */
-  height: auto;
-  display: block !important;
-  margin-left: 0 !important;
-  margin-right: auto !important;  /* Modern Depth */
-  border-radius: 12px;       /* Sleek rounded corners */
-  border: 1px solid #444;    /* Defines the edge against pure black */
-  box-shadow: 0 10px 20px rgba(255, 255, 255, 0.1); /* Subtle "lift" glow */
-}/* 4. PROJECT GALLERY STYLE (NLP SECTION) */
-section img {
-  border-radius: 8px;
-  border: 1px solid #333;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 1); /* Dark shadow for depth */
-  transition: transform 0.3s ease, box-shadow 0.3s ease; /* Smooth hover effect */
-}/* Modern "Pop" effect when hovering over a project */
-section img:hover {
-  transform: translateY(-5px); 
-  box-shadow: 0 12px 25px rgba(255, 255, 255, 0.2); /* Brighter glow on hover */
-}/* Hide the default theme-generated GitHub link */
-header ul {
-  display: none !important;
-}/* Optional: If there is still a "View on GitHub" text floating around */
-.view {
-  display: none !important;
 }
+
+header ul, .view {
+  display: none !important; /* H
 
 
 

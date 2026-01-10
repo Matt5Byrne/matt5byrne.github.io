@@ -2,60 +2,56 @@
 ---
 @import "{{ site.theme }}";
 
-/* 1. THE LAYOUT FIX - Stops the overlap */
+/* 1. THE BARRIER - Prevents sidebar/content overlap */
 .wrapper {
-  max-width: 1050px;
+  display: flex !important;      /* Forces side-by-side layout */
+  max-width: 1100px;
   margin: 0 auto;
-  display: flex;             /* Magic line 1: Makes columns side-by-side */
-  align-items: stretch;      /* Magic line 2: Makes them the same height */
-  background-color: #111111;
+  background-color: #000000;
+  align-items: stretch;
 }
 
-/* 2. SIDEBAR STYLE */
+/* 2. THE SIDEBAR (LEFT LANE) */
 header {
-  width: 280px;              /* Fixes the sidebar width */
-  flex-shrink: 0;            /* Stops sidebar from squishing */
-  background-color: #222222 !important; /* Distinct Grey */
+  width: 300px !important;       /* Set a fixed width */
+  flex-shrink: 0;                /* Stops it from squishing */
+  background-color: #222222 !important; /* Your grey sidebar */
   padding: 40px 30px !important;
   border-right: 1px solid #444;
   text-align: left !important;
-  position: relative;        /* Keeps it in the flow */
 }
 
-/* 3. MAIN CONTENT STYLE */
+/* 3. THE PORTFOLIO (RIGHT LANE) */
 section {
-  flex-grow: 1;              /* Takes up the remaining space */
+  flex-grow: 1;                  /* Takes all remaining space */
   padding: 40px !important;
-  background-color: #111111 !important;
-  width: auto !important;    /* Overrides theme default */
+  background-color: #000000 !important;
+  margin-left: 0 !important;     /* Removes theme's weird floating margin */
 }
 
-/* 4. IMAGE & TEXT ALIGNMENT */
+/* 4. IMAGE FIXES - Small and Left Aligned */
 header img {
   width: 150px !important;
   height: auto !important;
   display: block !important;
-  margin: 0 0 1.5rem 0 !important; /* Top, Right, Bottom, Left */
+  margin: 0 0 1.5rem 0 !important; /* Zero margin on left/right */
   border-radius: 12px;
-  border: 1px solid #444;
+  box-shadow: 0 10px 20px rgba(255, 255, 255, 0.05);
 }
 
-a, h1, h2, h3 {
+/* 5. TEXT & LINKS - High Contrast */
+a, h1, h2, h3, header p {
   color: #ffffff !important;
   text-align: left !important;
 }
 
-/* Hide theme junk */
-header ul, .view { display: none !important; }
+a { text-decoration: underline !important; }
 
-/* 5. MOBILE FIX - Reverts to stack on phones */
+/* 6. MOBILE FIX - Reverts to stacking on phones */
 @media screen and (max-width: 768px) {
-  .wrapper {
-    display: block; /* Stacks sidebar on top of content for mobile */
-  }
-  header {
-    width: 100%;
-    border-right: none;
-    border-bottom: 1px solid #444;
-  }
+  .wrapper { display: block !important; }
+  header { width: 100% !important; border-right: none; }
 }
+
+/* Hide default GitHub link */
+header ul, .view { display: none !important; }

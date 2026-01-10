@@ -4,5 +4,5 @@
 
 ### Basic Natural Language Processing
 
-[Shakespeare](/Shakespeare.ipynb)
+[Shakespeare Corpus Exploration](/Shakespeare.ipynb)
 <img src="images/Untitled.png?raw=true"/>

@@ -1,83 +1,42 @@
----
----
-@import "{{ site.theme }}";
-
-/* Reset box model globally */
-* {
-  box-sizing: border-box;
-}
-
-/* Sidebar as FIXED narrow column (75px as you want) */
 header {
-  position: fixed !important;           /* Stays in place on scroll */
+  position: fixed !important;
   top: 0;
   left: 0;
-  width: 512px !important;               /* Your narrow width */
-  height: 100vh;                        /* Full viewport height */
-  background: #1a1a1a;                  /* Dark sidebar bg */
-  padding: 20px 8px;                    /* Tight padding for narrow width */
+  width: 260px !important;          /* ← Change this value to test */
+  height: 100vh;
+  background: #111111;
+  padding: 2rem 1.5rem;
   border-right: 1px solid #333;
-  overflow-y: auto;                     /* Scroll if content too long */
-  z-index: 1000;                        /* Above everything */
-  text-align: center;                   /* Center avatar/text in narrow bar */
+  overflow-y: auto;
+  z-index: 1000;
+  text-align: left;                 /* Better for reading */
 }
 
-/* Make avatar & text fit in 75px */
 header img {
-  width: 50px !important;               /* Smaller logo to fit */
-  height: auto !important;
-  border-radius: 50%;
-  margin: 10px auto;
+  width: 120px !important;
+  border-radius: 12px;
+  margin: 0 auto 1.5rem;
   display: block;
 }
 
-header p, header a, header ul {
-  font-size: 0.75rem;                   /* Tiny text for narrow sidebar */
-  margin: 8px 0;
-  word-break: break-all;                /* Break long links/usernames */
+header p, header a {
+  font-size: 0.95rem;
+  line-height: 1.5;
 }
 
-/* Main content gets pushed right so sidebar doesn't cover it */
-main,
-.page-content,
-section,
-.content,
-.post {
-  margin-left: 75px !important;         /* Exact offset = sidebar width */
-  padding: 2rem !important;
-  background: #0d0d0d;
-  min-height: 100vh;
+/* Offset main content */
+main, .page-content, section {
+  margin-left: 260px !important;
 }
 
-/* Mobile: Stack everything (sidebar on top) */
+/* Mobile stack */
 @media (max-width: 768px) {
   header {
     position: relative !important;
     width: 100% !important;
     height: auto !important;
-    padding: 1.5rem;
-    border-right: none;
-    border-bottom: 1px solid #333;
   }
-  
-  main, .page-content, section {
-    margin-left: 0 !important;          /* No offset on mobile */
+  main, .page-content {
+    margin-left: 0 !important;
   }
-}
-
-/* Hide theme's default GitHub junk */
-header ul > li > a[href*="github.com"],
-.view-on-github,
-.github-corner {
-  display: none !important;
-}
-
-/* Optional: Make links look good in narrow space */
-a {
-  color: #88ccff;
-  text-decoration: none;
-}
-
-a:hover {
-  text-decoration: underline;
 }

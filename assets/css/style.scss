@@ -1,3 +1,98 @@
+---
+---
+@import "{{ site.theme }}";
+
+/* === Minimal Dark Theme Colors === */
+:root {
+  --bg-primary:     #0a0a0a;      /* Deep off-black background */
+  --bg-sidebar:     #111111;      /* Slightly lighter for sidebar depth */
+  --bg-secondary:   #151515;      /* Cards/sections if needed */
+
+  --text-primary:   #e0e0e0;      /* Soft off-white main text */
+  --text-secondary: #b0b0b0;      /* Subtle secondary text */
+  --text-heading:   #ffffff;      /* Crisp white for titles */
+
+  --accent:         #a0c0ff;      /* Gentle blue for links */
+  --border:         #222222;
+  --border-hover:   #444444;
+}
+
+/* Global base */
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+/* Sidebar (header) */
+header {
+  background: var(--bg-sidebar);
+  color: var(--text-primary);
+}
+
+/* Main content area */
+main,
+.page-content,
+section,
+.content,
+.post {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+/* Headings */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--text-heading);
+}
+
+/* Links */
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover,
+a:focus {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+/* Secondary / muted text */
+p, li, .post-meta, time, small {
+  color: var(--text-secondary);
+}
+
+/* Code blocks / pre (if you use them) */
+pre, code {
+  background: #0f0f0f;
+  color: #d0d0ff;
+  border: 1px solid var(--border);
+}
+
+/* Subtle borders & cards */
+hr, .project-card, blockquote {
+  border-color: var(--border);
+}
+
+/* Hover states for depth */
+a:hover,
+.project-card:hover {
+  border-color: var(--border-hover);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+
+/* Keep your existing fixed sidebar rules, just add these overrides at the end */
+header p, header a, header li {
+  color: var(--text-primary) !important;
+}
+
+/* Final aggressive override if theme fights back */
+* {
+  color: var(--text-primary) !important;
+}
+*:not(a):not(h1):not(h2):not(h3):not(h4):not(h5):not(h6) {
+  color: var(--text-secondary) !important;
+}
+
 header {
   position: fixed !important;
   top: 0;

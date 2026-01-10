@@ -2,7 +2,8 @@
 
 ---
 
-`NLP` ### Natural Language Processing
+`NLP` 
+### Natural Language Processing
 ### 🎭 Shakespeare Corpus Exploration:
 <br>
 

@@ -4,19 +4,19 @@
 
 /* DARK MODE SETUP */
 body {
-  background-color: #000000; /* Pure Black Background */
-  color: #FFFFFF;            /* Pure White Text */
+  background-color: #111111; /* Pure Black Background */
+  color: #cccccc;            /* Pure White Text */
 }
 
 /* Fix the "weird blue" links */
 a {
-  color: #FFFFFF !important;    /* Forces links to be White */
+  color: #cccccc !important;    /* Forces links to be White */
   text-decoration: underline;    /* Makes links easy to spot without color */
 }
 
 /* Header/Title color */
 h1, h2, h3, header {
-  color: #FFFFFF !important;
+  color: #cccccc !important;
 }
 
 /* Image Resizing */

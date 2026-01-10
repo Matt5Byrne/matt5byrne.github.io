@@ -1,119 +1,61 @@
-/* ==========================================================================
-   Custom Dark Theme for Jekyll/GitHub Pages Portfolio
-   2025-2026 edition – clean, modern, high-contrast dark mode
-   ========================================================================== */
 ---
 ---
-@import "{{ site.theme }}";
-
-/* === CSS Variables – makes future changes much easier === */
-:root {
-  --bg-primary:      #0d0d0d;        /* Almost pure black – very elegant */
-  --bg-secondary:    #171717;        /* Cards / sidebar / subtle sections */
-  --bg-tertiary:     #666666;        /* Hover states, light accents */
-
-  --text-primary:    #f0f0f0;        /* Main text – slightly off-white */
-  --text-secondary:  #b0b0b0;        /* Less important text */
-  --text-accent:     #666666;        /* Links & highlights */
-
-  --border:          #333333;
-  --shadow-soft:     0 8px 30px rgba(0, 0, 0, 0.45);
-  --shadow-hover:    0 16px 40px rgba(0, 0, 0, 0.6);
-  --radius:          12px;
-  --transition:      all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-/* Respect system dark mode preference (optional – comment out if unwanted) */
-@media (prefers-color-scheme: light) {
-  :root {
-    /* You can define light mode fallback here if you ever want to add toggle */
-  }
-}
-
-/* === Global Reset & Base === */
+@import "{{ site.theme }}";/* DARK MODE SETUP */
 body {
-  background-color: var(--bg-primary);
-  color: var(--text-primary);
-  line-height: 1.6;
-}
-
-.wrapper {
-  background-color: var(--bg-primary);
-  max-width: 1100px;          /* Slightly wider – looks more modern */
-  margin: 0 auto;
-}
-
-/* === Sidebar / Header === */
+  background-color: #111111; /* Pure Black Background */
+  color: #cccccc;            /* Pure White Text */
+}/* Create a distinct Sidebar Background */
 header {
-  background: var(--bg-secondary);
-  padding: 2.5rem 2rem;
-  border-right: 1px solid var(--border);
-  text-align: left;
-}
-
-header img {
-  width: 140px;
-  height: auto;
-  border-radius: var(--radius);
-  border: 2px solid #2a2a2a;
-  box-shadow: var(--shadow-soft);
-  transition: var(--transition);
-  margin-bottom: 1.5rem;
-}
-
-header img:hover {
-  transform: scale(1.06);
-  box-shadow: var(--shadow-hover);
-}
-
-/* === Main Content === */
-section,
-main,
-article {
-  background-color: var(--bg-primary);
-  padding: 2.5rem;
-}
-
-/* === Links & Accents === */
+  background-color: #333333 !important; /* A slightly lighter grey than the black body */
+  padding: 30px !important;            /* Add some breathing room inside the sidebar */
+  border-right: 1px solid #333;       /* A subtle line to separate it from the content */
+}/* Ensure the main content stays black */
+section {
+  background-color: #111111;
+  padding: 30px;
+}/* Make sure the whole page wrapper fits the new look */
+.wrapper {
+  background-color: #000000;
+  max-width: 1000px;
+}/* Fix the "weird blue" links */
 a {
-  color: var(--text-accent);
-  text-decoration: none;
-  border-bottom: 1px solid transparent;
-  transition: var(--transition);
-}
-
-a:hover,
-a:focus {
-  color: #ffffff;
-  border-bottom-color: var(--text-accent);
-  text-decoration: none;
-}
-
-/* Headings */
-h1, h2, h3, h4, h5, h6 {
-  color: #ffffff;
-  font-weight: 600;
-}
-
-/* === Project Cards / Gallery Images === */
-section img,
-.project-card img,
-.gallery img {
-  border-radius: var(--radius);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow-soft);
-  transition: var(--transition);
-  width: 100%;
+  color: #cccccc !important;    /* Forces links to be White */
+  text-decoration: underline;    /* Makes links easy to spot without color */
+}/* Header/Title color */
+h1, h2, h3, header {
+  color: #cccccc !important;
+}/* 2. SIDEBAR & IMAGE ALIGNMENT (LEFT ALIGN) */
+header {
+  text-align: left !important;
+}header p, header ul, header a {
+  text-align: left !important;
+}/* 3. MODERN LOGO / AVATAR STYLE */
+header img {
+  width: 150px;             /* Smaller size as requested */
   height: auto;
-  object-fit: cover;
+  display: block !important;
+  margin-left: 0 !important;
+  margin-right: auto !important;  /* Modern Depth */
+  border-radius: 12px;       /* Sleek rounded corners */
+  border: 1px solid #444;    /* Defines the edge against pure black */
+  box-shadow: 0 10px 20px rgba(255, 255, 255, 0.1); /* Subtle "lift" glow */
+}/* 4. PROJECT GALLERY STYLE (NLP SECTION) */
+section img {
+  border-radius: 8px;
+  border: 1px solid #333;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 1); /* Dark shadow for depth */
+  transition: transform 0.3s ease, box-shadow 0.3s ease; /* Smooth hover effect */
+}/* Modern "Pop" effect when hovering over a project */
+section img:hover {
+  transform: translateY(-5px); 
+  box-shadow: 0 12px 25px rgba(255, 255, 255, 0.2); /* Brighter glow on hover */
+}/* Hide the default theme-generated GitHub link */
+header ul {
+  display: none !important;
+}/* Optional: If there is still a "View on GitHub" text floating around */
+.view {
+  display: none !important;
 }
 
-section img:hover,
-.project-card img:hover {
-  transform: translateY(-8px);
-  box-shadow: var(--shadow-hover);
-  border-color: #444;
-}
 
-/* === Hide GitHub default junk === */
-header ul > li >
+

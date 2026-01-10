@@ -55,3 +55,13 @@ section img:hover {
   transform: translateY(-5px); 
   box-shadow: 0 12px 25px rgba(255, 255, 255, 0.2); /* Brighter glow on hover */
 }
+
+/* Hide the default theme-generated GitHub link */
+header ul {
+  display: none !important;
+}
+
+/* Optional: If there is still a "View on GitHub" text floating around */
+.view {
+  display: none !important;
+}

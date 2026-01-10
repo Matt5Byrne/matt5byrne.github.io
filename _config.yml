@@ -1,9 +1,13 @@
-title: Matthew Byrne # your name (or website title) here
-logo: "/images/Matthew_Byrne-3-web.jpg?raw=true" # your photo (or logo) here
-description: > # your text below (remove <br> elements if you don't need line breaks)
-  
+title: Matthew Byrne
+logo: "/images/Matthew_Byrne-3-web.jpg?raw=true"
+description: >
   <a href="https://www.linkedin.com/in/matthew-byrne-59748710a/">View My LinkedIn Profile</a> 
-  
-remote_theme: pages-themes/minimal@v0.2.0
+
+# Use a theme with native dark mode support
+remote_theme: yaoyao-liu/minimal-light
 plugins:
 - jekyll-remote-theme
+
+# Setting for the image size in this theme
+avatar: "/images/Matthew_Byrne-3-web.jpg?raw=true"
+auto_dark_mode: true

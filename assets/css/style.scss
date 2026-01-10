@@ -2,69 +2,80 @@
 ---
 @import "{{ site.theme }}";
 
-/* 1. MINIMALIST DARK PALETTE */
+/* === Minimalist Off-Black / Off-White Palette === */
 :root {
-  --bg-main:         #121212;    /* Soft Off-Black */
-  --bg-sidebar:      #1c1c1c;    /* Deep Charcoal Sidebar */
-  --text-primary:    #e8e8e8;    /* Silk Off-White */
-  --text-secondary:  #a0a0a0;    /* Muted Slate Grey */
-  --border-color:    #2a2a2a;    /* Subtle separation */
+  --bg-main:        #121212;      /* Soft deep off-black (industry standard dark mode) */
+  --bg-sidebar:     #1c1c1c;      /* Slightly raised charcoal sidebar */
+  --text-primary:   #e8e8e8;      /* Warm silk off-white – easy on eyes */
+  --text-secondary: #a0a0a0;      /* Muted grey for body/dates */
+  --border:         #2a2a2a;      /* Ultra-subtle divider */
 }
 
-/* 2. THE LAYOUT ENGINE - The "Overlap Killer" */
-.wrapper {
-  display: flex !important;
-  max-width: 1150px;
-  margin: 0 auto;
-  background-color: var(--bg-main);
-  min-height: 100vh;
-  overflow: hidden; /* Prevents internal elements from leaking out */
+/* === Core Layout Reset === */
+* {
+  box-sizing: border-box;
 }
 
-/* 3. SIDEBAR (HEADER) - Fixed Lane */
+body {
+  background: var(--bg-main);
+  color: var(--text-primary);
+  margin: 0;
+}
+
+/* === Sidebar – Fixed & Independent (No Overlap Battles) === */
 header {
+  position: fixed !important;
+  top: 0;
+  left: 0;
   width: 280px !important;
-  flex: 0 0 280px !important;    /* Prevents sidebar from shrinking or growing */
-  background-color: var(--bg-sidebar) !important;
+  height: 100vh;
+  background: var(--bg-sidebar) !important;
   padding: 50px 35px !important;
-  border-right: 1px solid var(--border-color);
-  
+  border-right: 1px solid var(--border);
+  overflow-y: auto;
+  z-index: 1000;
+}
+
+/* Force everything inside sidebar to left-align perfectly */
+header {
+  text-align: left !important;
   display: flex !important;
   flex-direction: column !important;
-  align-items: flex-start !important; 
-  text-align: left !important;
+  align-items: flex-start !important;
 }
 
-/* 4. MAIN CONTENT (SECTION) - Forced to stay in its lane */
-section {
-  flex: 1 !important;            /* Takes up exactly the remaining space */
-  float: none !important;         /* Kills the theme's old 'float' logic */
-  width: auto !important;         /* Prevents it from forcing a 100% width overlap */
-  padding: 50px !important;
-  background-color: var(--bg-main) !important;
-  color: var(--text-primary) !important;
-  margin: 0 !important;           /* Resets any theme margins */
-}
-
-/* 5. THE PHOTO - Left Aligned */
-header img {
+header img,
+header a img,
+header a:first-child {
   width: 140px !important;
   height: auto !important;
-  display: block !important;
   margin-left: 0 !important;
   margin-right: auto !important;
+  display: block !important;
   border-radius: 12px;
-  border: 1px solid var(--border-color);
+  border: 1px solid var(--border);
   margin-bottom: 2rem !important;
 }
 
-/* 6. TYPOGRAPHY & LINKS */
-h1, h2, h3, h4, header a {
+/* === Main Content – Pushed Right (The Overlap Killer) === */
+main,
+.page-content,
+section,
+.content,
+.post {
+  margin-left: 280px !important;   /* ← Must match sidebar width exactly */
+  padding: 50px !important;
+  background: var(--bg-main) !important;
   color: var(--text-primary) !important;
-  text-align: left !important;
+  min-height: 100vh;
 }
 
-p, li {
+/* === Typography & Links (Clean, No Blue) === */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--text-primary) !important;
+}
+
+p, li, .post-meta, small {
   color: var(--text-secondary) !important;
   line-height: 1.7;
 }
@@ -72,14 +83,34 @@ p, li {
 a {
   color: var(--text-primary) !important;
   text-decoration: underline !important;
+  text-underline-offset: 4px;
 }
 
-/* 7. HIDE THEME DEFAULTS */
-header ul, .view { display: none !important; }
+a:hover {
+  opacity: 0.85;
+}
 
-/* 8. MOBILE VIEW */
+/* === Hide Theme's Default GitHub Junk === */
+header ul,
+.view,
+.github-corner,
+a[href*="github.com"] > svg,
+.minima-social-links a[href*="github.com"] {
+  display: none !important;
+}
+
+/* === Mobile – Stack Naturally === */
 @media (max-width: 768px) {
-  .wrapper { display: block !important; }
-  header { width: 100% !important; flex: none !important; border-right: none; border-bottom: 1px solid var(--border-color); }
-  section { width: 100% !important; }
+  header {
+    position: relative !important;
+    width: 100% !important;
+    height: auto !important;
+    border-right: none !important;
+    border-bottom: 1px solid var(--border) !important;
+    padding: 30px 20px !important;
+  }
+  
+  main, .page-content, section {
+    margin-left: 0 !important;
+  }
 }

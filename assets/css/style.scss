@@ -40,8 +40,15 @@ section {
 
 /* 5. IMAGE STYLING */
 header img {
-  width: 140px !important;
-  height: auto;
-  display: block !important;
-  margin: 0 0 2rem 0 !important; /* Forces left align */
-  border-radius: 8
+  width: 140px !important;       /* Your preferred size */
+  height: auto !important;
+  
+  /* The Alignment "Triple Threat" */
+  display: block !important;     /* Takes it out of text-flow */
+  margin-left: 0 !important;     /* Forces it to the left edge */
+  margin-right: auto !important; /* Pushes all empty space to the right */
+  
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  filter: grayscale(20%);
+}

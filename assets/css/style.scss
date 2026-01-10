@@ -2,107 +2,82 @@
 ---
 @import "{{ site.theme }}";
 
-/* CSS Variables — makes maintenance easy */
-:root {
-  --sidebar-width: 75px;
-  --bg-sidebar:   #1a1a1a;
-  --bg-main:      #0d0d0d;
-  --border:       #333;
-  --text:         #e0e0e0;
-  --accent:       #88ccff;
-}
-
-/* Force modern box model everywhere */
+/* Reset box model globally */
 * {
   box-sizing: border-box;
 }
 
-/* === MAIN LAYOUT FIX === */
-.wrapper {
-  display: flex;
-  flex-direction: row;
-  min-height: 100vh;               /* Full height helps visual separation */
-  max-width: 1400px;               /* Wider feels more modern */
-  margin: 0 auto;
-  background: var(--bg-main);
-}
-
-/* === SIDEBAR (header) === */
+/* Sidebar as FIXED narrow column (75px as you want) */
 header {
-  width: var(--sidebar-width);
-  flex: 0 0 var(--sidebar-width);  /* Fixed width, no growing/shrinking */
-  background: var(--bg-sidebar);
-  padding: 2.5rem 2rem;
-  border-right: 1px solid var(--border);
-  color: var(--text);
+  position: fixed !important;           /* Stays in place on scroll */
+  top: 0;
+  left: 0;
+  width: 75px !important;               /* Your narrow width */
+  height: 100vh;                        /* Full viewport height */
+  background: #1a1a1a;                  /* Dark sidebar bg */
+  padding: 20px 8px;                    /* Tight padding for narrow width */
+  border-right: 1px solid #333;
+  overflow-y: auto;                     /* Scroll if content too long */
+  z-index: 1000;                        /* Above everything */
+  text-align: center;                   /* Center avatar/text in narrow bar */
 }
 
-/* === MAIN CONTENT AREA === */
-main,
-section,
-.content,
-.page-content {                   /* Target common Minima content wrappers */
-  flex: 1;
-  padding: 3rem 2.5rem;
-  background: var(--bg-main);
-  color: var(--text);
-  min-width: 0;                     /* Prevents flex overflow issues */
-}
-
-/* Override any old theme floats/margins */
-.post-header,
-.post-content {
-  margin-left: 0 !important;
-  padding-left: 0 !important;
-}
-
-/* Avatar / logo tweaks */
+/* Make avatar & text fit in 75px */
 header img {
-  width: 140px;
-  height: auto;
-  border-radius: 12px;
-  border: 2px solid #333;
-  box-shadow: 0 8px 24px rgba(0,0,0,0.5);
-  margin: 0 auto 1.5rem;
+  width: 50px !important;               /* Smaller logo to fit */
+  height: auto !important;
+  border-radius: 50%;
+  margin: 10px auto;
   display: block;
 }
 
-/* Links & headings */
+header p, header a, header ul {
+  font-size: 0.75rem;                   /* Tiny text for narrow sidebar */
+  margin: 8px 0;
+  word-break: break-all;                /* Break long links/usernames */
+}
+
+/* Main content gets pushed right so sidebar doesn't cover it */
+main,
+.page-content,
+section,
+.content,
+.post {
+  margin-left: 75px !important;         /* Exact offset = sidebar width */
+  padding: 2rem !important;
+  background: #0d0d0d;
+  min-height: 100vh;
+}
+
+/* Mobile: Stack everything (sidebar on top) */
+@media (max-width: 768px) {
+  header {
+    position: relative !important;
+    width: 100% !important;
+    height: auto !important;
+    padding: 1.5rem;
+    border-right: none;
+    border-bottom: 1px solid #333;
+  }
+  
+  main, .page-content, section {
+    margin-left: 0 !important;          /* No offset on mobile */
+  }
+}
+
+/* Hide theme's default GitHub junk */
+header ul > li > a[href*="github.com"],
+.view-on-github,
+.github-corner {
+  display: none !important;
+}
+
+/* Optional: Make links look good in narrow space */
 a {
-  color: var(--accent);
+  color: #88ccff;
   text-decoration: none;
 }
 
 a:hover {
   text-decoration: underline;
-}
-
-h1, h2, h3 {
-  color: #ffffff;
-}
-
-/* Mobile — stack vertically */
-@media (max-width: 768px) {
-  .wrapper {
-    flex-direction: column;
-  }
-  
-  header {
-    width: 100%;
-    flex: 0 0 auto;
-    border-right: none;
-    border-bottom: 1px solid var(--border);
-    padding: 2rem 1.5rem;
-  }
-  
-  main, section, .content {
-    padding: 2rem 1.5rem;
-  }
-}
-
-/* Hide default GitHub "View on GitHub" junk */
-header ul > li > a[href*="github.com"],
-.view-on-github,
-.github-corner {
-  display: none !important;
 }

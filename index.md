@@ -4,7 +4,7 @@
 
 ### 🎭 Basic Natural Language Processing: Shakespeare Corpus Exploration
 **[View Project Notebook Here](https://github.com/Matt5Byrne/matt5byrne.github.io/blob/master/Shakespeare.ipynb)**
-
+<br>
 A deep dive into the linguistic patterns of the Shakespearean corpus, focusing on word frequency.
 
 * **Tech Stack:** `Python`, `NLTK`, `Matplotlib`

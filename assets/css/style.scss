@@ -2,53 +2,60 @@
 ---
 @import "{{ site.theme }}";
 
-/* 1. GLOBAL COLORS (NO BLUE) */
-body, section {
-  background-color: #111111 !important;
-  color: #cccccc !important;
+/* 1. THE LAYOUT FIX - Stops the overlap */
+.wrapper {
+  max-width: 1050px;
+  margin: 0 auto;
+  display: flex;             /* Magic line 1: Makes columns side-by-side */
+  align-items: stretch;      /* Magic line 2: Makes them the same height */
+  background-color: #111111;
 }
 
-/* 2. SIDEBAR - DARK GREY & LEFT ALIGN */
+/* 2. SIDEBAR STYLE */
 header {
-  background-color: #333333 !important; /* The grey you wanted */
-  text-align: left !important;
-  padding: 30px !important;
+  width: 280px;              /* Fixes the sidebar width */
+  flex-shrink: 0;            /* Stops sidebar from squishing */
+  background-color: #222222 !important; /* Distinct Grey */
+  padding: 40px 30px !important;
   border-right: 1px solid #444;
+  text-align: left !important;
+  position: relative;        /* Keeps it in the flow */
 }
 
-/* 3. IMAGE - FORCED SMALL & LEFT ALIGNED */
+/* 3. MAIN CONTENT STYLE */
+section {
+  flex-grow: 1;              /* Takes up the remaining space */
+  padding: 40px !important;
+  background-color: #111111 !important;
+  width: auto !important;    /* Overrides theme default */
+}
+
+/* 4. IMAGE & TEXT ALIGNMENT */
 header img {
-  width: 150px !important;      /* Forces size */
-  max-width: 150px !important;  /* Stops it from growing */
+  width: 150px !important;
   height: auto !important;
-  
-  display: block !important;    /* Required to align left */
-  margin-left: 0 !important;    /* Moves to left edge */
-  margin-right: auto !important;
-  
+  display: block !important;
+  margin: 0 0 1.5rem 0 !important; /* Top, Right, Bottom, Left */
   border-radius: 12px;
   border: 1px solid #444;
-  box-shadow: 0 10px 20px rgba(255, 255, 255, 0.1);
 }
 
-/* 4. LINKS - NO BLUE, ALWAYS UNDERLINED */
 a, h1, h2, h3 {
-  color: #cccccc !important;
+  color: #ffffff !important;
   text-align: left !important;
 }
 
-a {
-  text-decoration: underline !important;
+/* Hide theme junk */
+header ul, .view { display: none !important; }
+
+/* 5. MOBILE FIX - Reverts to stack on phones */
+@media screen and (max-width: 768px) {
+  .wrapper {
+    display: block; /* Stacks sidebar on top of content for mobile */
+  }
+  header {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid #444;
+  }
 }
-
-/* 5. CLEAN UP */
-.wrapper {
-  background-color: #000000;
-  max-width: 1000px;
-}
-
-header ul, .view {
-  display: none !important; /* H
-
-
-

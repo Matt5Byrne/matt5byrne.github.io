@@ -120,3 +120,19 @@ header span.misc {     /* Some versions use this class */
   }
 }
 
+/* 9. Style for Tech Stack names (Inline Code) */
+code {
+  background-color: #252525 !important; /* Slightly lighter than sidebar */
+  color: #e8e8e8 !important;            /* Your off-white text color */
+  padding: 3px 8px !important;          /* Creates a 'pill' shape */
+  border-radius: 6px !important;        /* Rounded corners */
+  font-family: "Courier New", Courier, monospace !important; /* Tech feel */
+  font-size: 0.9em !important;          /* Slightly smaller than main text */
+  border: 1px solid #333 !important;    /* Subtle border for definition */
+}
+
+/* Ensure they don't have a weird background color on hover */
+a code:hover {
+  background-color: #333333 !important;
+}
+
